@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Serena Dorsett — Actor, Stage &amp; Screen</title>
+<meta name="description" content="Serena Dorsett is an actor working in theatre and film in Northern Ireland. Lead roles at the Millennium Forum, Derry and in short film. BA (Hons) Drama, Ulster University.">
+
+<meta property="og:title" content="Serena Dorsett — Actor, Stage &amp; Screen">
+<meta property="og:description" content="Actor working in theatre and film in Northern Ireland.">
+<meta property="og:image" content="images/theatre-portrait.jpg">
+<meta property="og:type" content="profile">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ══════════════════════════════════════════════════════════════
+   LIGHTING RIG — the colours of the page.
+   Change a value here and it changes everywhere at once.
+   ══════════════════════════════════════════════════════════════ */
+:root{
+  --house:   #0B0D19;   /* background, "house dark" */
+  --riser:   #141833;   /* raised panels */
+  --tungsten:#F3B35C;   /* warm stage lamp — the accent colour */
+  --gel:     #6C5CE0;   /* cool violet counter-wash */
+  --chalk:   #EDEBF5;   /* main text */
+  --dim:     #8E90AE;   /* quiet text */
+  --body:    #CFCDE0;   /* paragraph text */
+
+  --display: "Playfair Display", Georgia, serif;
+  --sans:    "Instrument Sans", system-ui, sans-serif;
+  --mono:    "IBM Plex Mono", ui-monospace, monospace;
+
+  --gutter: clamp(1.25rem, 5vw, 5.5rem);
+  --pad:    clamp(4rem, 9vw, 8rem);
+  --rule:   1px solid rgb(237 235 245 / .14);
+}
+
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  background:var(--house);
+  color:var(--chalk);
+  font-family:var(--sans);
+  font-size:clamp(1rem, .95rem + .2vw, 1.075rem);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; }
+
+/* Two lamps: warm from one side, violet gel from the other. */
+body::before{
+  content:"";
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(60vw 55vh at 78% -8%, rgb(243 179 92 / .17), transparent 65%),
+    radial-gradient(55vw 60vh at 8% 12%, rgb(108 92 224 / .20), transparent 62%);
+}
+.wrap{ position:relative; z-index:1; }
+
+/* ── Shared type ── */
+.cue{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--dim);
+}
+h2.sect{
+  font-family:var(--display);
+  font-weight:400;
+  font-size:clamp(1.9rem, 1.2rem + 2.6vw, 3rem);
+  line-height:1.05;
+  letter-spacing:-.01em;
+  margin:0 0 2.25rem;
+}
+section{ padding:var(--pad) var(--gutter); }
+.inner{ max-width:1080px; margin:0 auto; }
+.photo{
+  width:100%;
+  border-radius:3px;
+  border:1px solid rgb(237 235 245 / .12);
+  object-fit:cover;
+  aspect-ratio:3/4;
+}
+
+/* ══ HERO ══════════════════════════════════════════════════ */
+.hero{
+  min-height:100svh;
+  display:flex; flex-direction:column; justify-content:center;
+  padding-top:clamp(5rem,12vh,9rem);
+  padding-bottom:clamp(3rem,8vh,6rem);
+}
+.hero .inner{ width:100%; }
+
+.marquee{
+  font-family:var(--display);
+  font-weight:400;
+  font-size:clamp(3.2rem, 13.5vw, 12.5rem);
+  line-height:.92;
+  letter-spacing:-.025em;
+  margin:.4em 0 0;
+  text-wrap:balance;
+}
+/* Upright. Playfair has a flat-topped t with a solid crossbar, so the
+   double-t in "Dorsett" reads clearly at display size. */
+.marquee .lit{
+  display:block;
+  font-weight:600;
+  letter-spacing:-.015em;
+  color:var(--tungsten);
+  text-shadow:0 0 70px rgb(243 179 92 / .45);
+}
+/* the pool of light on the floor under her name */
+.pool{
+  width:min(760px, 92%);
+  height:clamp(70px,12vh,130px);
+  margin:-1.5rem 0 0 -2%;
+  background:radial-gradient(ellipse 50% 50% at 50% 0%, rgb(243 179 92 / .32), transparent 72%);
+  filter:blur(6px);
+}
+.billing{ display:flex; flex-wrap:wrap; gap:.5rem 1.4rem; margin-top:1.75rem; }
+.hero-note{ max-width:34ch; margin:2.25rem 0 0; color:var(--dim); }
+
+/* the lights come up on load */
+.fade{ opacity:0; transform:translateY(14px); animation:up .9s cubic-bezier(.2,.7,.3,1) forwards; }
+.d1{ animation-delay:.15s } .d2{ animation-delay:.45s }
+.d3{ animation-delay:.75s } .d4{ animation-delay:1.05s }
+@keyframes up{ to{ opacity:1; transform:none; } }
+
+/* ══ TWO-COLUMN SECTIONS ═══════════════════════════════════ */
+.cols{ display:grid; gap:clamp(1.5rem,4vw,3.5rem); grid-template-columns:1fr; }
+@media(min-width:840px){ .cols{ grid-template-columns:1.1fr 1fr; align-items:start; } }
+.cols p{ margin:0 0 1.1rem; color:var(--body); }
+.about-photo{ max-width:22rem; margin-top:2.25rem; }
+
+/* the epigraph */
+blockquote{
+  margin:0 0 1.5rem;
+  font-family:var(--display);
+  font-size:clamp(1.35rem, 1rem + 1.6vw, 2rem);
+  line-height:1.4;
+  font-weight:400;
+  max-width:24ch;
+}
+blockquote cite{
+  display:block;
+  margin-top:1.1rem;
+  font-family:var(--mono);
+  font-size:.72rem;
+  font-style:normal;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--tungsten);
+}
+
+/* ══ WORK ══════════════════════════════════════════════════ */
+.pieces{ display:grid; gap:clamp(2.5rem,5vw,4rem); }
+.piece{ display:grid; gap:1.25rem; }
+@media(min-width:900px){
+  .piece{ grid-template-columns:1fr 300px; gap:2.25rem; align-items:start; }
+}
+/* Each thumbnail is a link straight out to YouTube. */
+.screen{
+  position:relative; display:block; aspect-ratio:16/9;
+  border-radius:3px; overflow:hidden;
+  background:var(--riser);
+  border:1px solid rgb(237 235 245 / .12);
+  text-decoration:none;
+  transition:border-color .35s, box-shadow .35s;
+}
+.screen:hover, .screen:focus-visible{
+  border-color:rgb(243 179 92 / .55);
+  box-shadow:0 0 0 1px rgb(243 179 92 / .2), 0 24px 60px -20px rgb(243 179 92 / .3);
+  outline:none;
+}
+.screen img{
+  width:100%; height:100%; object-fit:cover;
+  opacity:.72; transition:opacity .35s, transform 1.2s;
+  aspect-ratio:auto; border:0; border-radius:0;
+}
+.screen:hover img, .screen:focus-visible img{ opacity:.95; transform:scale(1.02); }
+.play{
+  position:absolute; inset:auto auto 1rem 1rem;
+  display:flex; align-items:center; gap:.6rem;
+  padding:.55rem .95rem;
+  background:rgb(11 13 25 / .78);
+  backdrop-filter:blur(6px);
+  border:1px solid rgb(237 235 245 / .18);
+  border-radius:100px;
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--chalk);
+}
+.play::before{
+  content:""; width:0; height:0;
+  border-left:8px solid var(--tungsten);
+  border-top:5px solid transparent; border-bottom:5px solid transparent;
+}
+.piece h3{
+  font-family:var(--display); font-weight:400;
+  font-size:clamp(1.5rem,1.2rem + 1vw,2rem); line-height:1.1;
+  margin:0 0 .9rem; letter-spacing:-.01em;
+}
+.credit{ border-top:var(--rule); margin:0; }
+.credit div{
+  display:flex; justify-content:space-between; gap:1.25rem;
+  padding:.6rem 0; border-bottom:var(--rule);
+  font-family:var(--mono); font-size:.78rem;
+}
+.credit dt{ color:var(--dim); letter-spacing:.08em; text-transform:uppercase; font-size:.7rem; flex:none; }
+.credit dd{ margin:0; text-align:right; }
+.piece p{ color:var(--body); margin:1rem 0 0; font-size:.95rem; }
+.roles{ list-style:none; margin:1rem 0 0; padding:0; }
+.roles li{
+  display:flex; justify-content:space-between; gap:1rem;
+  padding:.45rem 0; border-bottom:var(--rule);
+  font-size:.9rem; color:var(--body);
+}
+.roles span{ font-family:var(--mono); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); text-align:right; flex:none; }
+
+/* ══ CREDITS LIST ══════════════════════════════════════════ */
+.row{
+  display:grid; gap:.2rem 1.5rem; padding:1.15rem 0;
+  border-bottom:var(--rule); grid-template-columns:1fr;
+}
+.row:first-of-type{ border-top:var(--rule); }
+@media(min-width:760px){
+  .row{ grid-template-columns:1.3fr 1fr 13rem; align-items:baseline; }
+}
+.row strong{ font-family:var(--display); font-weight:400; font-size:1.3rem; letter-spacing:-.01em; }
+.row .role{ color:var(--tungsten); font-family:var(--mono); font-size:.76rem; letter-spacing:.12em; text-transform:uppercase; }
+.row .venue{ color:var(--body); font-size:.95rem; }
+@media(min-width:760px){ .row .venue{ text-align:right; } }
+
+/* ══ TRAINING ══════════════════════════════════════════════ */
+.qual{ margin-bottom:1.75rem; }
+.qual strong{ display:block; font-family:var(--display); font-size:1.45rem; font-weight:400; }
+.skills{ list-style:none; padding:0; margin:1.5rem 0 0; display:flex; flex-wrap:wrap; gap:.55rem; }
+.skills li{
+  border:1px solid rgb(237 235 245 / .18);
+  border-radius:100px; padding:.4rem .9rem;
+  font-family:var(--mono); font-size:.75rem; letter-spacing:.05em;
+  color:var(--body);
+}
+
+/* ══ CONTACT ═══════════════════════════════════════════════ */
+.contact{
+  text-align:center;
+  background:radial-gradient(70vw 60vh at 50% 120%, rgb(243 179 92 / .16), transparent 70%);
+}
+.contact .big{
+  font-family:var(--display); font-weight:400;
+  font-size:clamp(1.7rem, 1rem + 3.4vw, 3.6rem);
+  line-height:1.1; margin:1.5rem 0 2rem; letter-spacing:-.02em;
+  color:var(--tungsten);
+  text-decoration:none; display:inline-block; word-break:break-word;
+  border-bottom:1px solid rgb(243 179 92 / .35);
+  transition:border-color .3s, text-shadow .3s;
+}
+.contact .big:hover{ border-color:var(--tungsten); text-shadow:0 0 60px rgb(243 179 92 / .5); }
+.contact .note{ color:var(--dim); max-width:46ch; margin:0 auto; }
+
+footer{
+  padding:2.5rem var(--gutter) 3.5rem;
+  border-top:var(--rule);
+  display:flex; flex-wrap:wrap; gap:.75rem 2rem; justify-content:space-between;
+}
+
+:focus-visible{ outline:2px solid var(--tungsten); outline-offset:3px; }
+.rule{ border-top:var(--rule); }
+
+@media(prefers-reduced-motion:reduce){
+  *{ animation:none !important; transition:none !important; }
+  .fade{ opacity:1; transform:none; }
+  html{ scroll-behavior:auto; }
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<!-- ═══════════════════════════════════════════════════════════
+     HERO
+     ═══════════════════════════════════════════════════════════ -->
+<header class="hero">
+  <div class="inner">
+    <p class="cue fade d1">Actor &nbsp;·&nbsp; Stage &amp; screen &nbsp;·&nbsp; Northern Ireland</p>
+
+    <h1 class="marquee fade d2">Serena<span class="lit">Dorsett</span></h1>
+
+    <div class="pool fade d3" aria-hidden="true"></div>
+
+    <div class="billing cue fade d3">
+      <span>BA (Hons) Drama, Ulster University</span>
+      <span>Based Ballymena · travels for work</span>
+    </div>
+
+    <p class="hero-note fade d4">Lead roles on stage and on film, from the Millennium Forum to the Tower Museum. Showreel and credits below.</p>
+  </div>
+</header>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     ABOUT
+     ═══════════════════════════════════════════════════════════ -->
+<section class="rule" id="about">
+  <div class="inner cols">
+    <div>
+      <p class="cue" style="margin-bottom:1.25rem">About</p>
+
+      <blockquote>
+        “All the world’s a stage, and all the men and women merely players.”
+        <cite>William Shakespeare, As You Like It</cite>
+      </blockquote>
+
+      <img class="photo about-photo" src="images/theatre-portrait.jpg"
+           alt="Serena Dorsett at the Ulster University Musical Theatre Society noticeboard"
+           loading="lazy" decoding="async">
+    </div>
+
+    <div>
+      <p>Serena is an actor working across theatre and film in Northern Ireland. She graduated from Ulster University in 2026 with a 2:1 in Drama, having trained in performance, movement and script analysis, and has played lead roles on stage and in short film.</p>
+      <p>Through the university’s Musical Theatre Society she performed at the Millennium Forum and served on the committee as treasurer, taking on set design and organisation alongside her roles. She turns up prepared, knows how a schedule works, and is a straightforward person to have in a rehearsal room.</p>
+      <p>She sings, she improvises, and she is comfortable following direction. Currently seeking theatre, short film and commercial work across Northern Ireland and further afield.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     SELECTED WORK
+
+     Each thumbnail is a LINK that opens the video on YouTube.
+     To swap one, change the 11-character code in BOTH places in
+     that block — the href and the image src. In a share link like
+     https://youtu.be/VpseABp8nQs the code is the bit at the end.
+     ═══════════════════════════════════════════════════════════ -->
+<section class="rule" id="work">
+  <div class="inner">
+    <p class="cue" style="margin-bottom:1rem">Watch</p>
+    <h2 class="sect">Selected work</h2>
+
+    <div class="pieces">
+
+      <!-- ───────── VIDEO 1 — Do Bookworms Glow ───────── -->
+      <article class="piece">
+        <a class="screen" href="https://youtu.be/VpseABp8nQs" target="_blank" rel="noopener"
+           aria-label="Watch Do Bookworms Glow on YouTube">
+          <img src="https://i.ytimg.com/vi/VpseABp8nQs/maxresdefault.jpg" alt="" loading="lazy"
+               data-yt="VpseABp8nQs">
+          <span class="play">Watch on YouTube</span>
+        </a>
+        <div>
+          <h3>Do Bookworms Glow</h3>
+          <dl class="credit">
+            <div><dt>Role</dt><dd>Lead actress</dd></div>
+            <div><dt>Format</dt><dd>Short film</dd></div>
+            <div><dt>Director</dt><dd>Erin Vogt</dd></div>
+          </dl>
+          <p>Carried the film as the central character, working closely with the director and crew on set.</p>
+        </div>
+      </article>
+
+      <!-- ───────── VIDEO 2 — Into the Spotlight ───────── -->
+      <article class="piece">
+        <a class="screen" href="https://youtu.be/O36sTIA9uT4" target="_blank" rel="noopener"
+           aria-label="Watch Into the Spotlight on YouTube">
+          <img src="https://i.ytimg.com/vi/O36sTIA9uT4/maxresdefault.jpg" alt="" loading="lazy"
+               data-yt="O36sTIA9uT4">
+          <span class="play">Watch on YouTube</span>
+        </a>
+        <div>
+          <h3>Into the Spotlight</h3>
+          <dl class="credit">
+            <div><dt>Company</dt><dd>UU Musical Theatre Society</dd></div>
+            <div><dt>Venue</dt><dd>Millennium Forum, Derry</dd></div>
+            <div><dt>Off stage</dt><dd>Treasurer &amp; set design</dd></div>
+          </dl>
+          <ul class="roles">
+            <li>Roxie Hart <span>Chicago</span></li>
+            <li>Frenchie <span>Grease</span></li>
+            <li>Meg <span>Phantom of the Opera</span></li>
+            <li>Horse Girl <span>Ensemble</span></li>
+          </ul>
+          <p>A showcase across four numbers on a professional stage, performed while sitting on the society committee as treasurer and helping run the production.</p>
+        </div>
+      </article>
+
+      <!-- ───────── VIDEO 3 — Maryland ───────── -->
+      <article class="piece">
+        <a class="screen" href="https://youtu.be/AuXa-z3fEdw" target="_blank" rel="noopener"
+           aria-label="Watch Maryland on YouTube">
+          <img src="https://i.ytimg.com/vi/AuXa-z3fEdw/maxresdefault.jpg" alt="" loading="lazy"
+               data-yt="AuXa-z3fEdw">
+          <span class="play">Watch on YouTube</span>
+        </a>
+        <div>
+          <h3>Maryland</h3>
+          <dl class="credit">
+            <div><dt>Role</dt><dd>Mary</dd></div>
+            <div><dt>Format</dt><dd>Screen</dd></div>
+            <div><dt>Produced</dt><dd>Ulster University</dd></div>
+          </dl>
+          <p>Played Mary in a piece produced as part of the Drama programme at Ulster University.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     CREDITS — copy a whole <div class="row"> block to add one
+     ═══════════════════════════════════════════════════════════ -->
+<section class="rule" id="credits">
+  <div class="inner">
+    <p class="cue" style="margin-bottom:1rem">The programme</p>
+    <h2 class="sect">Credits</h2>
+
+    <div class="row">
+      <strong>Into the Spotlight</strong>
+      <span class="role">Roxie Hart · Frenchie · Meg</span>
+      <span class="venue">Millennium Forum, Derry</span>
+    </div>
+    <div class="row">
+      <strong>Night of the Musicals</strong>
+      <span class="role">Lead performer</span>
+      <span class="venue">Stage production</span>
+    </div>
+    <div class="row">
+      <strong>Do Bookworms Glow</strong>
+      <span class="role">Lead actress</span>
+      <span class="venue">Short film · dir. Erin Vogt</span>
+    </div>
+    <div class="row">
+      <strong>Maryland</strong>
+      <span class="role">Mary</span>
+      <span class="venue">Ulster University</span>
+    </div>
+    <div class="row">
+      <strong>Til Next Time</strong>
+      <span class="role">Lead actress</span>
+      <span class="venue">Short film · Tower Museum, Derry</span>
+    </div>
+    <div class="row">
+      <strong>UU Musical Theatre Society</strong>
+      <span class="role">Treasurer &amp; set design</span>
+      <span class="venue">Committee · 2023–2026</span>
+    </div>
+    <div class="row">
+      <strong>St Louis Grammar School Musical</strong>
+      <span class="role">Production &amp; set</span>
+      <span class="venue">Volunteer</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     TRAINING
+     ═══════════════════════════════════════════════════════════ -->
+<section class="rule" id="training">
+  <div class="inner cols">
+    <div>
+      <p class="cue" style="margin-bottom:1rem">Training</p>
+      <h2 class="sect" style="margin-bottom:1.5rem">Where it came from</h2>
+
+      <div class="qual">
+        <strong>BA (Hons) Drama, 2:1</strong>
+        <span class="cue">Ulster University · 2023–2026</span>
+        <p style="margin:.6rem 0 0;color:var(--body);font-size:.95rem">Performance, script analysis, movement and collaborative production.</p>
+      </div>
+
+      <div class="qual">
+        <strong>Musical Theatre Society</strong>
+        <span class="cue">Ulster University · 2023–2026</span>
+        <p style="margin:.6rem 0 0;color:var(--body);font-size:.95rem">Performing and committee work across the society’s staged productions.</p>
+      </div>
+
+      <div class="qual">
+        <strong>A-Level Theatre Studies</strong>
+        <span class="cue">Slemish College · 2021–2023</span>
+      </div>
+    </div>
+
+    <div>
+      <img class="photo" style="margin-bottom:2.5rem" src="images/graduation.jpg"
+           alt="Serena Dorsett graduating from Ulster University" loading="lazy" decoding="async">
+
+      <p class="cue">Skills</p>
+      <ul class="skills">
+        <li>Stage acting</li>
+        <li>Screen acting</li>
+        <li>Singing</li>
+        <li>Musical theatre</li>
+        <li>Improvisation</li>
+        <li>Script analysis</li>
+        <li>Character work</li>
+        <li>Movement</li>
+        <li>Ensemble work</li>
+        <li>Set design</li>
+        <li>Production coordination</li>
+        <li>Northern Irish accent (native)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     CONTACT
+     ═══════════════════════════════════════════════════════════ -->
+<section class="rule contact" id="contact">
+  <div class="inner">
+    <p class="cue">Casting enquiries</p>
+
+    <a class="big" href="mailto:serena.dorsett@gmail.com">serena.dorsett@gmail.com</a>
+
+    <p class="note">Headshots, showreel and references available on request. Based in Ballymena, Co. Antrim, and available to travel.</p>
+  </div>
+</section>
+
+
+<footer>
+  <span class="cue">Serena Dorsett — Actor</span>
+  <span class="cue">Northern Ireland</span>
+</footer>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Serena Dorsett",
+  "jobTitle": "Actor",
+  "email": "serena.dorsett@gmail.com",
+  "alumniOf": "Ulster University",
+  "address": { "@type": "PostalAddress", "addressRegion": "Northern Ireland" }
+}
+</script>
+
+<script>
+/* Not every YouTube upload has a high-resolution thumbnail.
+   If the big one 404s, quietly drop back to the standard size. */
+document.querySelectorAll('.screen img[data-yt]').forEach(function (img) {
+  img.addEventListener('error', function () {
+    img.src = 'https://i.ytimg.com/vi/' + img.dataset.yt + '/hqdefault.jpg';
+  }, { once: true });
+});
+</script>
+</body>
+</html>
